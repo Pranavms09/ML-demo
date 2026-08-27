@@ -33,8 +33,11 @@ dist/
 .DS_Store
 Thumbs.db
 
+
 service-account.json
 model_download/
+model_download_backup/
+*.zip
 
 
 # Note on ML Model (~122 MB):

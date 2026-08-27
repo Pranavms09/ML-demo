@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Custom Properties ─────────────────────────────────────────────── */
+:root {
+  --forest-900: #0d1f18;
+  --forest-800: #1a3a2e;
+  --forest-700: #244d3c;
+  --leaf-500: #4caf7d;
+  --leaf-400: #6dc494;
+  --amber-500: #f4a94e;
+  --cream-100: #fdfaf5;
+  --cream-200: #f5f0e8;
+}
+
+/* ── Base Styles ────────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--forest-900);
+  color: var(--cream-100);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ── Selection ──────────────────────────────────────────────────────────── */
+::selection {
+  background-color: #4caf7d44;
+  color: #fdfaf5;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--forest-900);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--forest-700);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--leaf-500);
+}
+
+/* ── Glassmorphism utility ──────────────────────────────────────────────── */
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl;
+  }
+
+  .glass-strong {
+    @apply bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl;
+  }
+
+  .btn-primary {
+    @apply bg-leaf-500 hover:bg-leaf-400 text-forest-900 font-semibold
+           px-8 py-4 rounded-xl transition-all duration-200
+           hover:scale-105 hover:shadow-lg hover:shadow-leaf-500/30
+           active:scale-100 focus:outline-none focus:ring-2 focus:ring-leaf-400
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100;
+  }
+
+  .btn-secondary {
+    @apply bg-white/10 hover:bg-white/20 text-cream-100 font-medium
+           px-6 py-3 rounded-xl border border-white/20 transition-all duration-200
+           hover:scale-105 focus:outline-none focus:ring-2 focus:ring-white/30
+           active:scale-100;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-leaf-400 via-leaf-300 to-amber-400 bg-clip-text text-transparent;
+  }
+}
+
+/* ── Animated gradient background ──────────────────────────────────────── */
+.hero-bg {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -10%, #244d3c55 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 90% 20%, #4caf7d22 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 10% 80%, #f4a94e11 0%, transparent 60%),
+    linear-gradient(180deg, #0d1f18 0%, #0a1812 100%);
+}
+
+/* ── Shimmer skeleton ───────────────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.04) 0%,
+    rgba(255,255,255,0.1) 50%,
+    rgba(255,255,255,0.04) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ── Progress bar fill animation ────────────────────────────────────────── */
+.progress-bar {
+  animation: barFill 1s ease-out forwards;
+  animation-delay: var(--delay, 0ms);
+  width: 0%;
+}
+
+@keyframes barFill {
+  to {
+    width: var(--bar-width, 0%);
+  }
+}
+
+/* ── Focus visible outline ──────────────────────────────────────────────── */
+*:focus-visible {
+  outline: 2px solid var(--leaf-400);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ── Drag over state ────────────────────────────────────────────────────── */
+.drop-zone-active {
+  @apply border-leaf-400 bg-leaf-500/10 scale-[1.01];
+}
